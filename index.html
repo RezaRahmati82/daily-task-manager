@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/all.min.css">
+
+    <title>Daily Task Manager</title>
+</head>
+
+<body>
+    <div class="container">
+
+        <h2>Daily Task Manager</h2>
+
+        <!-- Add Task-->
+        <form class="input-section">
+            <label for="taskDate" class="date-picker-btn">
+                <i class="fa-solid fa-calendar-days"></i>
+            </label>
+            
+            <input type="datetime-local" id="taskDate" class="hidden-date">
+            <input type="text" id="taskInput" class="task input" placeholder="Enter a new task...">
+            <button type="submit" id="addTaskBtn">Add Task</button>
+            
+        </form>
+
+        <!--Filters-->
+        <div class="filter-button-section">
+            <button type="button" class="active-filter" data-filter="all">
+                All <span class="task-length">0</span>
+            </button>
+            
+            <button type="button" data-filter="true">
+                Completed <span class="task-don-length">0</span>
+            </button>
+            
+            <button type="button" data-filter="false">
+                Pending <span class="task-remaining-length">0</span>
+            </button>
+            <select id="sortTask">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="unfinished">Pending First</option>
+            </select>
+        </div>
+
+        <!-- Search -->
+        <div class="search-section">
+            <input type="text" id="searchInput" class="input" placeholder="Search tasks...">
+        </div>
+
+        <!-- BulkActions -->
+        <div class="bulk-actions">
+
+            <label>
+                <input type="checkbox" id="selectAllCheckbox">
+            Select All
+            </label>
+<p> Selected: <span class="selectedLength">0</span></p>
+            <button type="button" id="deleteSelectedBtn" class="deleteSelectedBtn">
+                Delete Selected
+            </button>
+
+        </div>
+
+        <!-- TaskList  -->
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script src="script/script.js"></script>
+</body>
+
+</html>
